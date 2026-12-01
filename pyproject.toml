@@ -1,0 +1,9 @@
+[project]
+name = "maple-mono-nf-gensen"
+version = "0.1.0"
+description = "Build Maple Mono NF + ButTaiwan GenSenRounded2TW (and other ButTaiwan CJK fonts) with strict 2:1 monospace alignment."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fonttools>=4.55.0",
+    "pillow>=11.0.0",
+]

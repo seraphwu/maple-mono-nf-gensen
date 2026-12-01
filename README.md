@@ -38,7 +38,24 @@
 
 ---
 
-## 直接下載安裝（推薦）
+## 直接下載與安裝（推薦）
+
+### 方法一：使用 Scoop 安裝（Windows 推薦）
+
+支援加入 Bucket（後續可透過 `scoop update` 自動更新）：
+
+```powershell
+scoop bucket add maple-gensen https://github.com/seraphwu/maple-mono-nf-gensen
+scoop install maple-gensen/Maple-Mono-NF-GenSen
+```
+
+或免加 Bucket 直接一行安裝：
+
+```powershell
+scoop install https://raw.githubusercontent.com/seraphwu/maple-mono-nf-gensen/main/bucket/Maple-Mono-NF-GenSen.json
+```
+
+### 方法二：手動下載壓縮檔
 
 前往 [GitHub Releases](https://github.com/seraphwu/maple-mono-nf-gensen/releases) 下載最新版本的 `MapleMonoNFGenSen-v7.9.0.zip`，解壓縮後全選 `.ttf` 檔右鍵安裝即可使用全套 16 款字重。
 
@@ -162,6 +179,7 @@ uv run scripts/verify.py
 ```text
 maple-mono-nf-gensen/
 ├── assets/               # README 預覽圖
+├── bucket/               # Scoop Bucket Manifest (Maple-Mono-NF-GenSen.json)
 ├── scripts/
 │   ├── download.py       # 下載上游 Maple Mono NF 與 ButTaiwan OTF
 │   ├── build.py          # 核心轉換、2:1 對齊與字型合成腳本

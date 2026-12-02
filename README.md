@@ -1,6 +1,10 @@
-# Maple Mono NF GenSen
+# 楓泉等寬 月 · Maple Mono NF GenSen
 
-一套結合 **[Maple Mono NF](https://github.com/subframe7536/maple-font)**（歐文圓角等寬、程式碼連字、Nerd Font 圖示）與台灣開源字體 **[ButTaiwan 源泉圓體（GenSenRounded2TW）](https://github.com/ButTaiwan/gensen-font)** 的繁體中文 2:1 嚴格等寬程式碼字體建置專案。
+> 當初其實只是想在 Maple Mono NF 裡，能好好用上**台灣正體中文的居中標點符號**與熟悉的台灣字形，所以才動手做了這套社群衍生字體。
+
+一套結合 **[Maple Mono NF](https://github.com/subframe7536/maple-font)**（歐文圓角等寬、程式碼連字、Nerd Font 圖示）與台灣開源字體 **[ButTaiwan 源泉圓體 月（GenSenRounded2TW，TW 版）](https://github.com/ButTaiwan/gensen-font)** 的繁體中文 2:1 嚴格等寬程式碼字體建置專案。
+
+🌐 **線上互動展示與 2:1 試打台**：[https://maple-mono-nf-gensen.seraphwu.workers.dev/](https://maple-mono-nf-gensen.seraphwu.workers.dev/)（獨立網站專案：[maple-mono-nf-gensen-web](https://github.com/seraphwu/maple-mono-nf-gensen-web)）
 
 - **嚴格中英 2:1 等寬**：1 個繁體中文字元寬度精確等於 2 個歐文字元寬度（`1200 : 600`），Markdown 表格、終端機與程式碼註解對齊不跑版。
 - **道地台灣繁體字形與居中標點**：專為台灣繁體中文使用者打造，完整收錄 `GenSenRounded2TW` v2.100 超過 34,190 個字形，所有核心中文標點（`，`、`。`、`、`、`；`、`：`、`？`、`！`、`「」`、`『』`、`（）`、`【】`、`《》`、`〈〉`、`～`）以及台灣居中刪節號 `⋯`（`U+22EF`）、兩點刪節號 `‥`（`U+2025`）皆為**台灣標準居中 2 格寬**，同時收錄注音符號與 2,688 個 CJK Ext-B 以上罕用字。
@@ -55,7 +59,16 @@ scoop install maple-gensen/Maple-Mono-NF-GenSen
 scoop install https://raw.githubusercontent.com/seraphwu/maple-mono-nf-gensen/main/bucket/Maple-Mono-NF-GenSen.json
 ```
 
-### 方法二：手動下載壓縮檔
+### 方法二：使用 Homebrew 安裝（macOS 推薦）
+
+加入 Tap 後即可透過 Homebrew Cask 安裝全套 16 款字重，後續也能用 `brew upgrade` 更新：
+
+```bash
+brew tap seraphwu/maple-gensen https://github.com/seraphwu/maple-mono-nf-gensen
+brew install --cask font-maple-mono-nf-gensen
+```
+
+### 方法三：手動下載壓縮檔
 
 前往 [GitHub Releases](https://github.com/seraphwu/maple-mono-nf-gensen/releases) 下載最新版本的 `MapleMonoNFGenSen-v7.9.0.zip`，解壓縮後全選 `.ttf` 檔右鍵安裝即可使用全套 16 款字重。
 
@@ -163,7 +176,7 @@ uv run scripts/verify.py
 
 | 字體系列 | 上游專案 | 風格 | `cjk_file_pattern` |
 | --- | --- | --- | --- |
-| **源泉圓體**（預設） | [ButTaiwan/gensen-font](https://github.com/ButTaiwan/gensen-font) | 圓體（最搭 Maple Mono） | `GenSenRounded2TW-{weight}.otf` |
+| **源泉圓體 月**（預設） | [ButTaiwan/gensen-font](https://github.com/ButTaiwan/gensen-font) | TW 版圓體（最搭 Maple Mono） | `GenSenRounded2TW-{weight}.otf` |
 | **源石黑體** | [ButTaiwan/genseki-font](https://github.com/ButTaiwan/genseki-font) | 現代黑體 | `GenSekiGothic2TW-{weight}.otf` |
 | **源樣黑體** | [ButTaiwan/genyog-font](https://github.com/ButTaiwan/genyog-font) | 傳統黑體 | `GenYoGothic2TW-{weight}.otf` |
 | **源樣明體** | [ButTaiwan/genyo-font](https://github.com/ButTaiwan/genyo-font) | 傳統明體 | `GenYoMin2TW-{weight}.otf` |
@@ -180,6 +193,7 @@ uv run scripts/verify.py
 maple-mono-nf-gensen/
 ├── assets/               # README 預覽圖
 ├── bucket/               # Scoop Bucket Manifest (Maple-Mono-NF-GenSen.json)
+├── Casks/                # Homebrew Cask Formula (font-maple-mono-nf-gensen.rb)
 ├── scripts/
 │   ├── download.py       # 下載上游 Maple Mono NF 與 ButTaiwan OTF
 │   ├── build.py          # 核心轉換、2:1 對齊與字型合成腳本
@@ -196,5 +210,5 @@ maple-mono-nf-gensen/
 ## 致謝與授權
 
 - 歐文基底、連字與 Nerd Font：[subframe7536/maple-font](https://github.com/subframe7536/maple-font)（SIL Open Font License 1.1）
-- 繁體中文字形基底：[ButTaiwan/gensen-font](https://github.com/ButTaiwan/gensen-font)（SIL Open Font License 1.1）
-- 本專案與衍生建置字體同樣採用 [SIL Open Font License 1.1](LICENSE) 授權。
+- 繁體中文字形基底：[ButTaiwan/gensen-font](https://github.com/ButTaiwan/gensen-font) 源泉圓體 月（GenSenRounded2TW，SIL Open Font License 1.1）
+- 本專案為非官方社群衍生建置，專案與衍生字體同樣採用 [SIL Open Font License 1.1](LICENSE) 授權。
